@@ -1,6 +1,6 @@
 name: Release
 
-# Oznaka v0.12.1 napravi GitHub release; HACS nudi verzije iz releaseova.
+# Oznaka v0.12.1 napravi GitHub release; Marketplace (HACS) nudi verzije iz releaseova.
 on:
   push:
     tags: ['v*']

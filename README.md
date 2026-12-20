@@ -1,18 +1,21 @@
 # Tripaton for Home Assistant
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Validate](https://github.com/MironJajtic/tripaton-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/MironJajtic/tripaton-ha/actions/workflows/validate.yml)
 
 Home Assistant integration for [Tripaton](https://tripaton.com), the app for business trips, mileage and vehicle costs. Every vehicle becomes a device with sensors for odometer, distance, expenses, fuel consumption, refuelling forecast, nearby fuel prices, service and deadlines, location and the trip in progress. The account is a device too (mileage allowance, reports, notifications, trophies). The integration only needs a read-only API token and cannot change anything on the server.
 
 ## Install
 
-1. In HACS open *⋮ → Custom repositories*, add `https://github.com/MironJajtic/tripaton-ha` with type *Integration*.
-2. Install **Tripaton** and restart Home Assistant.
-3. In Tripaton on the web open *Account → API tokens → New token* (scope: read only, client: Home Assistant) and copy the token.
-4. *Settings → Devices & services → Add integration → Tripaton*, then enter the address you open Tripaton with (https://tripaton.com) and the token.
+[![Open your Home Assistant instance and open the Tripaton repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=MironJajtic&repository=tripaton-ha&category=integration)
 
-Without HACS: copy `custom_components/tripaton` into `config/custom_components/` and restart Home Assistant.
+1. Click the button above, or in Home Assistant open *Settings → Marketplace → Add from link* and enter `MironJajtic/tripaton-ha` (Home Assistant before 2026.11: *HACS → ⋮ → Custom repositories*, type *Integration*).
+2. Download **Tripaton** and restart Home Assistant.
+3. In Tripaton on the web open *Account → API tokens → New token* (scope: read only, client: Home Assistant) and copy the token.
+4. Add the integration with the button below (or *Settings → Devices & services → Add integration → Tripaton*), then enter the address you open Tripaton with (https://tripaton.com) and the token.
+
+[![Open your Home Assistant instance and start setting up the Tripaton integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tripaton)
+
+Manual install: copy `custom_components/tripaton` into `config/custom_components/` and restart Home Assistant.
 
 All sensors and dashboard card examples are also in the Tripaton help, section Home Assistant (`#/help/ha`). Bugs and ideas: [issues](https://github.com/MironJajtic/tripaton-ha/issues).
 
@@ -20,14 +23,14 @@ All sensors and dashboard card examples are also in the Tripaton help, section H
 
 Prikazuje vozila iz aplikacije Tripaton kao uređaje u Home Assistantu, sa senzorima za brojilo, kilometre, troškove, potrošnju, procjenu tankiranja, cijene goriva, servis, rokove vozila, lokaciju i putovanje u tijeku. Račun je još jedan uređaj (loco naknada, izvještaji, obavijesti). Radi samo s pravom čitanja i ne može ništa mijenjati na serveru.
 
-### Instalacija (HACS)
+### Instalacija (Marketplace)
 
-1. *HACS → ⋮ → Custom repositories*: dodaj `https://github.com/MironJajtic/tripaton-ha`, vrsta *Integration*.
-2. Instaliraj **Tripaton** i ponovno pokreni Home Assistant.
+1. Gumb *Open in Marketplace* gore, ili u Home Assistantu *Postavke → Marketplace → Add from link* i upiši `MironJajtic/tripaton-ha` (Home Assistant prije 2026.11: *HACS → ⋮ → Custom repositories*, vrsta *Integration*).
+2. Preuzmi **Tripaton** i ponovno pokreni Home Assistant.
 3. U webu Tripatona otvori *Račun → API tokeni → Novi token* (pravo: samo čitanje, klijent: Home Assistant) i kopiraj token.
-4. *Postavke → Uređaji i usluge → Dodaj integraciju → Tripaton*, pa upiši adresu servera i token.
+4. Gumb *Add integration to My* gore (ili *Postavke → Uređaji i usluge → Dodaj integraciju → Tripaton*), pa upiši adresu servera (https://tripaton.com) i token.
 
-Bez HACS-a: kopiraj mapu `custom_components/tripaton` u `config/custom_components/` i ponovno pokreni HA.
+Ručno: kopiraj mapu `custom_components/tripaton` u `config/custom_components/` i ponovno pokreni HA.
 
 Ikona i logo integracije su u mapi `brand/` (ikona aplikacije, logo za svijetlu i tamnu temu). Home Assistant ih prikazuje od verzije 2026.3; starije verzije pokazuju zamjensku ikonu.
 
@@ -40,8 +43,8 @@ Lokacija vozila ide u HA samo ako u Tripatonu uključiš *Račun → API tokeni 
 Do verzije 0.9.0 integracija se zvala `troskovi_putovanja`, a od 0.10.0 je `tripaton`. Home Assistant to vidi kao novu integraciju, pa staru treba ručno zamijeniti:
 
 1. *Postavke → Uređaji i usluge → Tripaton → ⋮ → Izbriši* (briše stari unos s uređajima i entitetima).
-2. Obriši mapu `config/custom_components/troskovi_putovanja` (ili u HACS-u ukloni stari repozitorij `MironJajtic/troskovi-putovanja` ili `MironJajtic/tripaton`).
-3. Instaliraj novu verziju (HACS ili ručno, kao gore), ponovno pokreni HA i dodaj integraciju Tripaton s istim tokenom.
+2. Obriši mapu `config/custom_components/troskovi_putovanja` (ili u Marketplaceu/HACS-u ukloni stari repozitorij `MironJajtic/troskovi-putovanja` ili `MironJajtic/tripaton`).
+3. Instaliraj novu verziju (Marketplace ili ručno, kao gore), ponovno pokreni HA i dodaj integraciju Tripaton s istim tokenom.
 
 Ako staru integraciju izbrišeš prije dodavanja nove, entiteti dobiju iste ID-jeve (`sensor.<vozilo>_...`), pa automatizacije i kartice rade dalje, a povijest i statistike se nastavljaju jer su vezane uz ID entiteta. Ako neki entitet ipak dobije nastavak `_2`, preimenuj ga u postavkama entiteta.
 
