@@ -38,16 +38,6 @@ Podaci se osvježavaju svakih 5 minuta (*Konfiguriraj* → 1-60 min). U istim op
 
 Lokacija vozila ide u HA samo ako u Tripatonu uključiš *Račun → API tokeni → Home Assistant vidi lokaciju vozila* (web ili Android). Bez toga je `device_tracker` nedostupan.
 
-### Prelazak sa starog naziva (troskovi_putovanja)
-
-Do verzije 0.9.0 integracija se zvala `troskovi_putovanja`, a od 0.10.0 je `tripaton`. Home Assistant to vidi kao novu integraciju, pa staru treba ručno zamijeniti:
-
-1. *Postavke → Uređaji i usluge → Tripaton → ⋮ → Izbriši* (briše stari unos s uređajima i entitetima).
-2. Obriši mapu `config/custom_components/troskovi_putovanja` (ili u Marketplaceu/HACS-u ukloni stari repozitorij `MironJajtic/troskovi-putovanja` ili `MironJajtic/tripaton`).
-3. Instaliraj novu verziju (Marketplace ili ručno, kao gore), ponovno pokreni HA i dodaj integraciju Tripaton s istim tokenom.
-
-Ako staru integraciju izbrišeš prije dodavanja nove, entiteti dobiju iste ID-jeve (`sensor.<vozilo>_...`), pa automatizacije i kartice rade dalje, a povijest i statistike se nastavljaju jer su vezane uz ID entiteta. Ako neki entitet ipak dobije nastavak `_2`, preimenuj ga u postavkama entiteta.
-
 ### Entiteti (po vozilu)
 
 | Entitet | Opis |
