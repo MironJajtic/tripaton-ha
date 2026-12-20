@@ -250,7 +250,7 @@ async def test_trophies(hass, aioclient_mock, payload, entry):
     assert summary.state == "2"
     assert summary.attributes["total"] == 3
     assert summary.attributes["latest"] == "Prva tona"
-    assert summary.attributes["entity_picture"] == "https://putovanja.example.hr/api/v1/ha/badge/medal/trophy.svg?on=1"
+    assert summary.attributes["entity_picture"] == "https://tripaton.com/api/v1/ha/badge/medal/trophy.svg?on=1"
     assert len(summary.attributes["trophies"]) == 3
     first = hass.states.get("sensor.tripaton_test_vozac_trophy_first_kilometres")
     assert first.state == "100"

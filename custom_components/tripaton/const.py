@@ -1,6 +1,8 @@
 """Konstante integracije Tripaton."""
 
 DOMAIN = "tripaton"
+# Tripaton radi samo na ovoj adresi.
+SERVER_URL = "https://tripaton.com"
 
 CONF_SCAN_INTERVAL = "scan_interval"
 DEFAULT_SCAN_INTERVAL = 5  # minuta

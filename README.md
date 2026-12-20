@@ -11,7 +11,7 @@ Home Assistant integration for [Tripaton](https://tripaton.com), the app for bus
 1. Click the button above, or in Home Assistant open *Settings → Marketplace → Add from link* and enter `MironJajtic/tripaton-ha` (Home Assistant before 2026.11: *HACS → ⋮ → Custom repositories*, type *Integration*).
 2. Download **Tripaton** and restart Home Assistant.
 3. In Tripaton on the web open *Account → API tokens → New token* (scope: read only, client: Home Assistant) and copy the token.
-4. Add the integration with the button below (or *Settings → Devices & services → Add integration → Tripaton*), then enter the address you open Tripaton with (https://tripaton.com) and the token.
+4. Add the integration with the button below (or *Settings → Devices & services → Add integration → Tripaton*) and paste the token.
 
 [![Open your Home Assistant instance and start setting up the Tripaton integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tripaton)
 
@@ -28,7 +28,7 @@ Prikazuje vozila iz aplikacije Tripaton kao uređaje u Home Assistantu, sa senzo
 1. Gumb *Open in Marketplace* gore, ili u Home Assistantu *Postavke → Marketplace → Add from link* i upiši `MironJajtic/tripaton-ha` (Home Assistant prije 2026.11: *HACS → ⋮ → Custom repositories*, vrsta *Integration*).
 2. Preuzmi **Tripaton** i ponovno pokreni Home Assistant.
 3. U webu Tripatona otvori *Račun → API tokeni → Novi token* (pravo: samo čitanje, klijent: Home Assistant) i kopiraj token.
-4. Gumb *Add integration to My* gore (ili *Postavke → Uređaji i usluge → Dodaj integraciju → Tripaton*), pa upiši adresu servera (https://tripaton.com) i token.
+4. Gumb *Add integration to My* gore (ili *Postavke → Uređaji i usluge → Dodaj integraciju → Tripaton*) i zalijepi token.
 
 Ručno: kopiraj mapu `custom_components/tripaton` u `config/custom_components/` i ponovno pokreni HA.
 

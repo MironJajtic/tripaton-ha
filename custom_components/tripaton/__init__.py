@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_API_TOKEN, CONF_URL, Platform
+from homeassistant.const import CONF_API_TOKEN, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import TroskoviClient
+from .const import SERVER_URL
 from .coordinator import TroskoviCoordinator
 
 PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BINARY_SENSOR, Platform.DEVICE_TRACKER]
@@ -16,7 +17,7 @@ type TroskoviConfigEntry = ConfigEntry[TroskoviCoordinator]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: TroskoviConfigEntry) -> bool:
-    client = TroskoviClient(async_get_clientsession(hass), entry.data[CONF_URL], entry.data[CONF_API_TOKEN])
+    client = TroskoviClient(async_get_clientsession(hass), SERVER_URL, entry.data[CONF_API_TOKEN])
     coordinator = TroskoviCoordinator(hass, entry, client)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator

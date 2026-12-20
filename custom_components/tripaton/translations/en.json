@@ -3,19 +3,17 @@
     "step": {
       "user": {
         "title": "Tripaton",
-        "description": "Enter the address you open Tripaton with in the browser (for the hosted service: {default_url}) and a read-only API token (web → Account → API tokens → New token).",
+        "description": "Enter a read-only API token from Tripaton (web → Account → API tokens → New token).",
         "data": {
-          "url": "Server URL",
           "api_token": "API token"
         },
         "data_description": {
-          "url": "Usually {default_url}. Only change it if you run your own Tripaton server. Without /api or #/...",
           "api_token": "Read-only token from Account → API tokens; starts with tp_"
         }
       },
       "reauth_confirm": {
         "title": "New API token",
-        "description": "The token for {url} is no longer valid. Enter a new token.",
+        "description": "The API token is no longer valid. Enter a new token.",
         "data": {
           "api_token": "API token"
         }
@@ -23,7 +21,7 @@
     },
     "error": {
       "invalid_auth": "The token is invalid or has been revoked.",
-      "cannot_connect": "Cannot reach the server. Check the URL.",
+      "cannot_connect": "Cannot reach Tripaton. Check the internet connection and try again.",
       "unknown": "Unexpected error."
     },
     "abort": {

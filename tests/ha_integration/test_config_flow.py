@@ -25,19 +25,19 @@ async def test_user_flow(hass, aioclient_mock, payload):
     result = await _start(hass)
     with patch("custom_components.tripaton.async_setup_entry", return_value=True):
         result = await hass.config_entries.flow.async_configure(
-            result["flow_id"], {CONF_URL: " putovanja.example.hr/ ", CONF_API_TOKEN: " tp_test "}
+            result["flow_id"], {CONF_API_TOKEN: " tp_test "}
         )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == payload["data"]["user"]["name"]
     assert result["data"] == {CONF_URL: URL, CONF_API_TOKEN: "tp_test"}
-    assert result["result"].unique_id == f"putovanja.example.hr-{payload['data']['user']['id']}"
+    assert result["result"].unique_id == f"tripaton.com-{payload['data']['user']['id']}"
     assert aioclient_mock.mock_calls[0][3]["Authorization"] == "Bearer tp_test"
 
 
 async def test_invalid_auth(hass, aioclient_mock):
     aioclient_mock.get(ENDPOINT, status=401)
     result = await _start(hass)
-    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_URL: URL, CONF_API_TOKEN: "tp_kriv"})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_API_TOKEN: "tp_kriv"})
     assert result["type"] is FlowResultType.FORM
     assert result["errors"] == {"base": "invalid_auth"}
 
@@ -45,14 +45,14 @@ async def test_invalid_auth(hass, aioclient_mock):
 async def test_cannot_connect(hass, aioclient_mock):
     aioclient_mock.get(ENDPOINT, exc=aiohttp.ClientError())
     result = await _start(hass)
-    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_URL: URL, CONF_API_TOKEN: "tp_test"})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_API_TOKEN: "tp_test"})
     assert result["errors"] == {"base": "cannot_connect"}
 
 
 async def test_server_error(hass, aioclient_mock):
     aioclient_mock.get(ENDPOINT, status=500)
     result = await _start(hass)
-    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_URL: URL, CONF_API_TOKEN: "tp_test"})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_API_TOKEN: "tp_test"})
     assert result["errors"] == {"base": "cannot_connect"}
 
 
@@ -60,7 +60,7 @@ async def test_already_configured(hass, aioclient_mock, payload, entry):
     entry.add_to_hass(hass)
     aioclient_mock.get(ENDPOINT, json=payload)
     result = await _start(hass)
-    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_URL: URL, CONF_API_TOKEN: "tp_drugi"})
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_API_TOKEN: "tp_drugi"})
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
 
@@ -91,12 +91,3 @@ async def test_options(hass, aioclient_mock, payload, entry):
     assert entry.options["send_home_location"] is True
     assert entry.runtime_data.update_interval.total_seconds() == 60
 
-
-def test_normalize_url() -> None:
-    """Adresa iz preglednika ili API-ja svodi se na adresu servera."""
-    from custom_components.tripaton.config_flow import _normalize
-
-    assert _normalize("tripaton.com") == "https://tripaton.com"
-    assert _normalize(" https://tripaton.com/api/v1/ ") == "https://tripaton.com"
-    assert _normalize("https://tripaton.com/#/home") == "https://tripaton.com"
-    assert _normalize("http://192.168.1.5:8080/api") == "http://192.168.1.5:8080"
