@@ -1,0 +1,22 @@
+name: Release
+
+# Oznaka v0.12.1 napravi GitHub release; HACS nudi verzije iz releaseova.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verzija u manifestu odgovara oznaci
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('custom_components/tripaton/manifest.json'))['version'])")
+          test "v$v" = "$GITHUB_REF_NAME" || { echo "manifest $v, oznaka $GITHUB_REF_NAME"; exit 1; }
+      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

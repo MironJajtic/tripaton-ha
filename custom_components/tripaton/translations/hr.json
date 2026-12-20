@@ -1,0 +1,320 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tripaton",
+        "description": "Upiši adresu kojom otvaraš Tripaton u pregledniku (za uslugu Tripaton: https://tripaton.com) i API token s pravom čitanja (web → Račun → API tokeni → Novi token).",
+        "data": {
+          "url": "Adresa servera",
+          "api_token": "API token"
+        },
+        "data_description": {
+          "url": "Obično https://tripaton.com. Mijenjaj samo ako imaš vlastiti Tripaton server. Bez /api i bez #/...",
+          "api_token": "Token samo za čitanje iz Računa → API tokeni; počinje s tp_"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Novi API token",
+        "description": "Token za {url} više ne vrijedi. Upiši novi token.",
+        "data": {
+          "api_token": "API token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Token nije valjan ili je opozvan.",
+      "cannot_connect": "Server nije dostupan. Provjeri adresu.",
+      "unknown": "Neočekivana greška."
+    },
+    "abort": {
+      "already_configured": "Ovaj račun je već dodan.",
+      "reauth_successful": "Token je ažuriran."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Postavke",
+        "data": {
+          "scan_interval": "Osvježavanje (minute)",
+          "send_home_location": "Šalji lokaciju doma za cijene goriva"
+        },
+        "data_description": {
+          "send_home_location": "Zaokružene koordinate doma iz Home Assistanta (oko 100 m), za najjeftiniju postaju u blizini kad lokacija vozila nije dijeljena."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "odometer": {
+        "name": "Brojilo"
+      },
+      "month_distance": {
+        "name": "Kilometri ovaj mjesec"
+      },
+      "month_business_distance": {
+        "name": "Poslovni kilometri ovaj mjesec"
+      },
+      "month_trips": {
+        "name": "Putovanja ovaj mjesec"
+      },
+      "month_fuel_cost": {
+        "name": "Gorivo ovaj mjesec"
+      },
+      "month_total_cost": {
+        "name": "Troškovi ovaj mjesec"
+      },
+      "year_distance": {
+        "name": "Kilometri ove godine"
+      },
+      "year_total_cost": {
+        "name": "Troškovi ove godine"
+      },
+      "lifetime_total_cost": {
+        "name": "Ukupni troškovi"
+      },
+      "cost_per_distance": {
+        "name": "Trošak po kilometru"
+      },
+      "average_consumption": {
+        "name": "Prosječna potrošnja"
+      },
+      "last_consumption": {
+        "name": "Zadnja potrošnja"
+      },
+      "last_fuel_price": {
+        "name": "Zadnja cijena goriva"
+      },
+      "last_fill": {
+        "name": "Zadnje tankiranje"
+      },
+      "last_trip_distance": {
+        "name": "Zadnje putovanje"
+      },
+      "last_trip_end": {
+        "name": "Kraj zadnjeg putovanja"
+      },
+      "active_trip_distance": {
+        "name": "Trenutno putovanje"
+      },
+      "next_service_distance": {
+        "name": "Do servisa"
+      },
+      "next_service_date": {
+        "name": "Datum servisa"
+      },
+      "next_deadline": {
+        "name": "Sljedeći rok"
+      },
+      "tank_capacity": {
+        "name": "Spremnik"
+      },
+      "month_fuel_quantity": {
+        "name": "Gorivo natočeno ovaj mjesec"
+      },
+      "year_fuel_quantity": {
+        "name": "Gorivo natočeno ove godine"
+      },
+      "month_consumption": {
+        "name": "Potrošnja ovaj mjesec"
+      },
+      "year_consumption": {
+        "name": "Potrošnja ove godine"
+      },
+      "year_business_distance": {
+        "name": "Poslovni kilometri ove godine"
+      },
+      "year_trips": {
+        "name": "Putovanja ove godine"
+      },
+      "year_fuel_cost": {
+        "name": "Gorivo ove godine"
+      },
+      "month_income": {
+        "name": "Prihodi ovaj mjesec"
+      },
+      "year_income": {
+        "name": "Prihodi ove godine"
+      },
+      "lifetime_distance": {
+        "name": "Ukupno kilometara"
+      },
+      "lifetime_trips": {
+        "name": "Ukupno putovanja"
+      },
+      "next_service_days": {
+        "name": "Dana do servisa"
+      },
+      "active_trip_start": {
+        "name": "Početak trenutnog putovanja"
+      },
+      "active_trip_duration": {
+        "name": "Trajanje trenutnog putovanja"
+      },
+      "odometer_updated": {
+        "name": "Brojilo ažurirano"
+      },
+      "fuel_range": {
+        "name": "Procijenjeni domet"
+      },
+      "fuel_level": {
+        "name": "Procijenjeno gorivo u spremniku"
+      },
+      "fuel_days_remaining": {
+        "name": "Dana do tankiranja"
+      },
+      "next_refuel_date": {
+        "name": "Sljedeće tankiranje"
+      },
+      "cheapest_fuel": {
+        "name": "Najjeftinije gorivo u blizini"
+      },
+      "reports_draft": {
+        "name": "Izvještaji u pripremi"
+      },
+      "reports_submitted": {
+        "name": "Izvještaji čekaju odobrenje"
+      },
+      "reports_approved": {
+        "name": "Izvještaji čekaju isplatu"
+      },
+      "notifications_unread": {
+        "name": "Nepročitane obavijesti"
+      },
+      "month_reimbursement": {
+        "name": "Loco naknada ovaj mjesec"
+      },
+      "year_reimbursement": {
+        "name": "Loco naknada ove godine"
+      },
+      "month_business_km": {
+        "name": "Svi poslovni kilometri ovaj mjesec"
+      },
+      "month_expenses": {
+        "name": "Svi troškovi ovaj mjesec"
+      },
+      "year_expenses": {
+        "name": "Svi troškovi ove godine"
+      },
+      "fuel_type": {
+        "name": "Vrsta goriva"
+      },
+      "distance_since_fill": {
+        "name": "Prijeđeno od tankiranja"
+      },
+      "last_fill_quantity": {
+        "name": "Količina zadnjeg tankiranja"
+      },
+      "last_fill_amount": {
+        "name": "Iznos zadnjeg tankiranja"
+      },
+      "last_fill_station": {
+        "name": "Postaja zadnjeg tankiranja"
+      },
+      "lowest_fuel_price": {
+        "name": "Najniža cijena goriva"
+      },
+      "lifetime_fuel_quantity": {
+        "name": "Ukupno natočeno"
+      },
+      "lifetime_fuel_cost": {
+        "name": "Ukupni trošak goriva"
+      },
+      "lifetime_fills": {
+        "name": "Ukupno tankiranja"
+      },
+      "trophies": {
+        "name": "Otključani trofeji"
+      },
+      "trophy_first_trip": {
+        "name": "Trofej Prvi kilometri"
+      },
+      "trophy_first_fill": {
+        "name": "Trofej Pun spremnik"
+      },
+      "trophy_km_1000": {
+        "name": "Trofej Prva tona"
+      },
+      "trophy_trips_10": {
+        "name": "Trofej Kao kod kuće na cesti"
+      },
+      "trophy_first_receipt": {
+        "name": "Trofej Čuvar računa"
+      },
+      "trophy_first_report": {
+        "name": "Trofej Uredno do kraja"
+      },
+      "trophy_places_5": {
+        "name": "Trofej Kartograf"
+      },
+      "trophy_abroad": {
+        "name": "Trofej Putovnica u džepu"
+      },
+      "trophy_long_haul": {
+        "name": "Trofej Dugoprugaš"
+      },
+      "trophy_early_bird": {
+        "name": "Trofej Ranoranilac"
+      },
+      "trophy_night_owl": {
+        "name": "Trofej Noćna ptica"
+      },
+      "trophy_eco": {
+        "name": "Trofej Eko-los"
+      },
+      "trophy_team_player": {
+        "name": "Trofej Timski igrač"
+      },
+      "trophy_trips_100": {
+        "name": "Trofej Stotka"
+      },
+      "trophy_km_10000": {
+        "name": "Trofej Deset tona"
+      },
+      "trophy_countries_5": {
+        "name": "Trofej Europski putnik"
+      },
+      "trophy_earth": {
+        "name": "Trofej Oko svijeta"
+      },
+      "achievement_fills": {
+        "name": "Postignuće Točenja"
+      },
+      "achievement_distance": {
+        "name": "Postignuće Prijeđeni put"
+      },
+      "achievement_trips": {
+        "name": "Postignuće Putovanja"
+      },
+      "achievement_lawful": {
+        "name": "Postignuće Vožnja po pravilima"
+      },
+      "achievement_smooth": {
+        "name": "Postignuće Smirena vožnja"
+      },
+      "achievement_receipts": {
+        "name": "Postignuće Računi"
+      }
+    },
+    "binary_sensor": {
+      "trip_active": {
+        "name": "Putovanje u tijeku"
+      },
+      "refuel_due": {
+        "name": "Uskoro tankiranje"
+      },
+      "service_due": {
+        "name": "Uskoro servis"
+      },
+      "last_fill_full": {
+        "name": "Zadnje tankiranje do punog"
+      }
+    },
+    "device_tracker": {
+      "location": {
+        "name": "Lokacija"
+      }
+    }
+  }
+}

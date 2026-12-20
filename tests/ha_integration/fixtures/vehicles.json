@@ -1,0 +1,370 @@
+{
+  "data": {
+    "server_time": "2026-11-22T23:29:43.823Z",
+    "user": {
+      "id": 1,
+      "name": "Test Vozač",
+      "currency": "EUR",
+      "reports": {
+        "draft": 2,
+        "submitted": 1,
+        "approved": 0
+      },
+      "notifications_unread": 3,
+      "this_month": {
+        "mileage_reimbursement": 20.0,
+        "reimbursable_distance_km": 50.0,
+        "business_distance_km": 100.0,
+        "private_distance_km": 0.0,
+        "expenses": 326.83,
+        "income": 15.0
+      },
+      "this_year": {
+        "mileage_reimbursement": 20.0,
+        "reimbursable_distance_km": 50.0,
+        "business_distance_km": 100.0,
+        "private_distance_km": 0.0,
+        "expenses": 326.83,
+        "income": 15.0
+      },
+      "share_location": true,
+      "trophies": {
+        "unlocked": 2,
+        "total": 3,
+        "latest": {
+          "code": "km_1000",
+          "title": "Prva tona",
+          "unlocked_at": "2026-03-02T08:00:00.000Z",
+          "picture": "/api/v1/ha/badge/medal/trophy.svg?on=1"
+        },
+        "achievements": [
+          {
+            "code": "first_trip",
+            "title": "Prvi kilometri",
+            "description": "Upiši ili snimi prvo putovanje.",
+            "unlocked": true,
+            "unlocked_at": "2026-01-05T07:00:00.000Z",
+            "progress": 100,
+            "icon": "route",
+            "picture": "/api/v1/ha/badge/medal/route.svg?on=1"
+          },
+          {
+            "code": "km_1000",
+            "title": "Prva tona",
+            "description": "Prijeđi 1000 km.",
+            "unlocked": true,
+            "unlocked_at": "2026-03-02T08:00:00.000Z",
+            "progress": 100,
+            "icon": "trophy",
+            "picture": "/api/v1/ha/badge/medal/trophy.svg?on=1"
+          },
+          {
+            "code": "earth",
+            "title": "Oko svijeta",
+            "description": "Prijeđi 40 075 km.",
+            "unlocked": false,
+            "unlocked_at": null,
+            "progress": 27,
+            "icon": "rocket_launch",
+            "picture": "/api/v1/ha/badge/medal/rocket_launch.svg"
+          }
+        ],
+        "ladders": [
+          {
+            "code": "fills",
+            "title": "Točenja",
+            "description": "172 točenja goriva",
+            "level": 5,
+            "levels": 7,
+            "value": 172,
+            "unit": null,
+            "reached_at": "2026-11-22T23:18:00.000Z",
+            "next": 500,
+            "next_description": "500 točenja goriva",
+            "progress": 11,
+            "icon": "local_gas_station",
+            "picture": "/api/v1/ha/badge/ladder/local_gas_station.svg?level=5"
+          },
+          {
+            "code": "new_ladder",
+            "title": "Nova ljestvica",
+            "description": "0",
+            "level": 0,
+            "levels": 3,
+            "value": 0,
+            "unit": null,
+            "reached_at": null,
+            "next": 5,
+            "next_description": "5",
+            "progress": 0,
+            "icon": "eco",
+            "picture": "/api/v1/ha/badge/ladder/eco.svg?level=0"
+          }
+        ]
+      }
+    },
+    "vehicles": [
+      {
+        "id": "5d59d150-a201-406d-bfdd-17dc400b9814",
+        "name": "Octavia",
+        "make": "Škoda",
+        "model": null,
+        "model_year": null,
+        "registration_plate": null,
+        "is_default": true,
+        "units": {
+          "distance": "km",
+          "volume": "l",
+          "consumption": "L/100 km",
+          "currency": "EUR"
+        },
+        "odometer": 100500.0,
+        "tank_capacity": 50.0,
+        "trip_active": false,
+        "active_trip": null,
+        "last_trip": {
+          "id": "947149e1-6bf7-484b-be45-161df0e53a17",
+          "started_at": "2026-11-22T22:08:03.710Z",
+          "ended_at": "2026-11-22T23:08:03.710Z",
+          "distance": 50.0,
+          "destination": "Rijeka",
+          "is_business": true,
+          "cost": 12.4
+        },
+        "fuel": {
+          "average_consumption": 9.24,
+          "last_consumption": 9.24,
+          "last_unit_price": 1.459,
+          "last_quantity": 42.5,
+          "last_fill_at": "2026-11-22T23:18:00.000Z",
+          "last_amount": 62.01,
+          "last_full_tank": true,
+          "last_station": "Petrol - Zlatar",
+          "last_description": null,
+          "last_odometer": 99986.0,
+          "last_fuel_name": "Dizel",
+          "distance_since_fill": 514.0,
+          "lowest_unit_price": {
+            "price": 1.05,
+            "at": "2021-03-02T07:10:00.000Z",
+            "station": "INA Zabok"
+          }
+        },
+        "this_month": {
+          "distance": 50.0,
+          "business_distance": 50.0,
+          "trips": 1,
+          "fuel_cost": 244.03,
+          "fuel_quantity": 167.5,
+          "total_cost": 256.43,
+          "cost_per_distance": 5.129,
+          "consumption": 9.24,
+          "income": 15.0,
+          "by_category": [
+            {
+              "code": "fuel",
+              "name": "Gorivo",
+              "total": 244.03
+            },
+            {
+              "code": "toll",
+              "name": "Cestarina",
+              "total": 12.4
+            }
+          ],
+          "fills": 4
+        },
+        "this_year": {
+          "distance": 50.0,
+          "business_distance": 50.0,
+          "trips": 1,
+          "fuel_cost": 244.03,
+          "fuel_quantity": 167.5,
+          "total_cost": 256.43,
+          "cost_per_distance": 5.129,
+          "consumption": 9.24,
+          "income": 0.0,
+          "fills": 40
+        },
+        "lifetime": {
+          "distance": 50.0,
+          "business_distance": 50.0,
+          "trips": 1,
+          "fuel_cost": 244.03,
+          "fuel_quantity": 167.5,
+          "total_cost": 256.43,
+          "cost_per_distance": 5.129,
+          "consumption": 9.24,
+          "income": 0.0,
+          "fills": 172
+        },
+        "next_service": {
+          "odometer": 115000.0,
+          "remaining": 14950.0,
+          "date": "2027-05-01",
+          "days_remaining": 159
+        },
+        "deadlines": [
+          {
+            "kind": "registration",
+            "due": "2027-03-14",
+            "note": null,
+            "days": 113,
+            "name": "Registracija"
+          },
+          {
+            "kind": "first_aid",
+            "due": "2028-06-01",
+            "note": null,
+            "days": 558,
+            "name": "Prva pomoć"
+          }
+        ],
+        "next_deadline": {
+          "kind": "registration",
+          "due": "2027-03-14",
+          "note": null,
+          "days": 113,
+          "name": "Registracija"
+        },
+        "fuel_type": "diesel",
+        "odometer_at": "2026-11-22T23:18:00.000Z",
+        "service_due": false,
+        "fuel_forecast": {
+          "last_fill_at": "2026-11-22T23:18:00.000Z",
+          "usual_distance": 600.0,
+          "usual_days": 7.0,
+          "distance_per_day": 85.7,
+          "driven": 514.0,
+          "remaining": 86.0,
+          "percent_left": 14,
+          "days_remaining": 1,
+          "date": "2026-11-24",
+          "by_pace": true,
+          "due": true
+        },
+        "location": {
+          "lat": 45.815,
+          "lng": 15.9819,
+          "accuracy": null,
+          "at": "2026-11-22T23:08:03.710Z",
+          "source": "parked",
+          "speed_kmh": null,
+          "place": "Ured",
+          "address": "Trg bana Jelačića, Zagreb"
+        },
+        "fuel_nearby": {
+          "fuel": "diesel",
+          "price": 1.72,
+          "currency": "EUR",
+          "name": "Zagreb-Planinska",
+          "brand": "INA",
+          "address": "Planinska ulica 2d",
+          "city": "Zagreb",
+          "lat": 45.8084,
+          "lng": 16.0112,
+          "distance_km": 3.3,
+          "updated_at": "2026-11-22T08:00:00Z",
+          "average": 1.745,
+          "max": 1.78,
+          "count": 4,
+          "radius_km": 10.0,
+          "near": "vehicle"
+        },
+        "fuel_type_name": "Dizel"
+      },
+      {
+        "id": "8f641018-2618-434b-8c7a-815df6db3c84",
+        "name": "Golf",
+        "make": "Volkswagen",
+        "model": "Golf",
+        "model_year": null,
+        "registration_plate": null,
+        "is_default": false,
+        "units": {
+          "distance": "km",
+          "volume": "l",
+          "consumption": "L/100 km",
+          "currency": "EUR"
+        },
+        "odometer": 100050.0,
+        "tank_capacity": 50.0,
+        "trip_active": true,
+        "active_trip": {
+          "id": "8f5e7a3c-1111-4222-8333-444455556666",
+          "started_at": "2026-11-22T21:00:00Z",
+          "distance": 12.3,
+          "destination": "Rijeka"
+        },
+        "last_trip": {
+          "id": "dd2a77a7-b497-487b-9993-a0c7a52b3a84",
+          "started_at": "2026-11-22T20:08:17.409Z",
+          "ended_at": "2026-11-22T21:08:17.409Z",
+          "distance": 50.0,
+          "destination": "Rijeka",
+          "is_business": true,
+          "cost": 12.4
+        },
+        "fuel": {
+          "average_consumption": null,
+          "last_consumption": null,
+          "last_unit_price": 1.45,
+          "last_quantity": 40.0,
+          "last_fill_at": "2026-11-22T20:58:17.409Z"
+        },
+        "this_month": {
+          "distance": 50.0,
+          "business_distance": 50.0,
+          "trips": 1,
+          "fuel_cost": 58.0,
+          "fuel_quantity": 40.0,
+          "total_cost": 70.4,
+          "cost_per_distance": 1.408,
+          "consumption": null,
+          "income": 0.0,
+          "by_category": [
+            {
+              "code": "fuel",
+              "name": "Gorivo",
+              "total": 58.0
+            }
+          ]
+        },
+        "this_year": {
+          "distance": 50.0,
+          "business_distance": 50.0,
+          "trips": 1,
+          "fuel_cost": 58.0,
+          "fuel_quantity": 40.0,
+          "total_cost": 70.4,
+          "cost_per_distance": 1.408,
+          "consumption": null,
+          "income": 0.0
+        },
+        "lifetime": {
+          "distance": 50.0,
+          "business_distance": 50.0,
+          "trips": 1,
+          "fuel_cost": 58.0,
+          "fuel_quantity": 40.0,
+          "total_cost": 70.4,
+          "cost_per_distance": 1.408,
+          "consumption": null,
+          "income": 0.0
+        },
+        "next_service": {
+          "odometer": 100400.0,
+          "remaining": 350.0,
+          "date": null,
+          "days_remaining": null
+        },
+        "fuel_type": "petrol_95",
+        "odometer_at": null,
+        "service_due": true,
+        "fuel_forecast": null,
+        "location": null,
+        "fuel_nearby": null
+      }
+    ]
+  }
+}

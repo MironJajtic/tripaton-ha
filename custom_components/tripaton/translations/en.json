@@ -1,0 +1,320 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tripaton",
+        "description": "Enter the address you open Tripaton with in the browser (for the hosted service: https://tripaton.com) and a read-only API token (web → Account → API tokens → New token).",
+        "data": {
+          "url": "Server URL",
+          "api_token": "API token"
+        },
+        "data_description": {
+          "url": "Usually https://tripaton.com. Only change it if you run your own Tripaton server. Without /api or #/...",
+          "api_token": "Read-only token from Account → API tokens; starts with tp_"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API token",
+        "description": "The token for {url} is no longer valid. Enter a new token.",
+        "data": {
+          "api_token": "API token"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The token is invalid or has been revoked.",
+      "cannot_connect": "Cannot reach the server. Check the URL.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "The token was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Update interval (minutes)",
+          "send_home_location": "Send home location for fuel prices"
+        },
+        "data_description": {
+          "send_home_location": "Rounded coordinates of your Home Assistant home (about 100 m), used for the cheapest fuel station nearby when the vehicle location is not shared."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "odometer": {
+        "name": "Odometer"
+      },
+      "month_distance": {
+        "name": "Distance this month"
+      },
+      "month_business_distance": {
+        "name": "Business distance this month"
+      },
+      "month_trips": {
+        "name": "Trips this month"
+      },
+      "month_fuel_cost": {
+        "name": "Fuel cost this month"
+      },
+      "month_total_cost": {
+        "name": "Total cost this month"
+      },
+      "year_distance": {
+        "name": "Distance this year"
+      },
+      "year_total_cost": {
+        "name": "Total cost this year"
+      },
+      "lifetime_total_cost": {
+        "name": "Total cost"
+      },
+      "cost_per_distance": {
+        "name": "Cost per distance"
+      },
+      "average_consumption": {
+        "name": "Average consumption"
+      },
+      "last_consumption": {
+        "name": "Last consumption"
+      },
+      "last_fuel_price": {
+        "name": "Last fuel price"
+      },
+      "last_fill": {
+        "name": "Last refuel"
+      },
+      "last_trip_distance": {
+        "name": "Last trip distance"
+      },
+      "last_trip_end": {
+        "name": "Last trip ended"
+      },
+      "active_trip_distance": {
+        "name": "Current trip distance"
+      },
+      "next_service_distance": {
+        "name": "Distance to service"
+      },
+      "next_service_date": {
+        "name": "Next service date"
+      },
+      "next_deadline": {
+        "name": "Next deadline"
+      },
+      "tank_capacity": {
+        "name": "Tank capacity"
+      },
+      "month_fuel_quantity": {
+        "name": "Fuel quantity this month"
+      },
+      "year_fuel_quantity": {
+        "name": "Fuel quantity this year"
+      },
+      "month_consumption": {
+        "name": "Consumption this month"
+      },
+      "year_consumption": {
+        "name": "Consumption this year"
+      },
+      "year_business_distance": {
+        "name": "Business distance this year"
+      },
+      "year_trips": {
+        "name": "Trips this year"
+      },
+      "year_fuel_cost": {
+        "name": "Fuel cost this year"
+      },
+      "month_income": {
+        "name": "Income this month"
+      },
+      "year_income": {
+        "name": "Income this year"
+      },
+      "lifetime_distance": {
+        "name": "Total distance"
+      },
+      "lifetime_trips": {
+        "name": "Total trips"
+      },
+      "next_service_days": {
+        "name": "Days to service"
+      },
+      "active_trip_start": {
+        "name": "Current trip started"
+      },
+      "active_trip_duration": {
+        "name": "Current trip duration"
+      },
+      "odometer_updated": {
+        "name": "Odometer updated"
+      },
+      "fuel_range": {
+        "name": "Estimated range"
+      },
+      "fuel_level": {
+        "name": "Estimated fuel left"
+      },
+      "fuel_days_remaining": {
+        "name": "Days to refuel"
+      },
+      "next_refuel_date": {
+        "name": "Next refuel"
+      },
+      "cheapest_fuel": {
+        "name": "Cheapest fuel nearby"
+      },
+      "reports_draft": {
+        "name": "Draft reports"
+      },
+      "reports_submitted": {
+        "name": "Reports awaiting approval"
+      },
+      "reports_approved": {
+        "name": "Reports awaiting payment"
+      },
+      "notifications_unread": {
+        "name": "Unread notifications"
+      },
+      "month_reimbursement": {
+        "name": "Mileage allowance this month"
+      },
+      "year_reimbursement": {
+        "name": "Mileage allowance this year"
+      },
+      "month_business_km": {
+        "name": "All business distance this month"
+      },
+      "month_expenses": {
+        "name": "All expenses this month"
+      },
+      "year_expenses": {
+        "name": "All expenses this year"
+      },
+      "fuel_type": {
+        "name": "Fuel type"
+      },
+      "distance_since_fill": {
+        "name": "Distance since refuel"
+      },
+      "last_fill_quantity": {
+        "name": "Last refuel quantity"
+      },
+      "last_fill_amount": {
+        "name": "Last refuel amount"
+      },
+      "last_fill_station": {
+        "name": "Last refuel station"
+      },
+      "lowest_fuel_price": {
+        "name": "Lowest fuel price"
+      },
+      "lifetime_fuel_quantity": {
+        "name": "Total fuel quantity"
+      },
+      "lifetime_fuel_cost": {
+        "name": "Total fuel cost"
+      },
+      "lifetime_fills": {
+        "name": "Total refuels"
+      },
+      "trophies": {
+        "name": "Trophies unlocked"
+      },
+      "trophy_first_trip": {
+        "name": "Trophy First kilometres"
+      },
+      "trophy_first_fill": {
+        "name": "Trophy Full tank"
+      },
+      "trophy_km_1000": {
+        "name": "Trophy First ton"
+      },
+      "trophy_trips_10": {
+        "name": "Trophy At home on the road"
+      },
+      "trophy_first_receipt": {
+        "name": "Trophy Receipt keeper"
+      },
+      "trophy_first_report": {
+        "name": "Trophy Neat to the end"
+      },
+      "trophy_places_5": {
+        "name": "Trophy Cartographer"
+      },
+      "trophy_abroad": {
+        "name": "Trophy Passport in pocket"
+      },
+      "trophy_long_haul": {
+        "name": "Trophy Long hauler"
+      },
+      "trophy_early_bird": {
+        "name": "Trophy Early bird"
+      },
+      "trophy_night_owl": {
+        "name": "Trophy Night owl"
+      },
+      "trophy_eco": {
+        "name": "Trophy Eco-moose"
+      },
+      "trophy_team_player": {
+        "name": "Trophy Team player"
+      },
+      "trophy_trips_100": {
+        "name": "Trophy Century"
+      },
+      "trophy_km_10000": {
+        "name": "Trophy Ten tons"
+      },
+      "trophy_countries_5": {
+        "name": "Trophy European traveller"
+      },
+      "trophy_earth": {
+        "name": "Trophy Around the world"
+      },
+      "achievement_fills": {
+        "name": "Achievement Fill-ups"
+      },
+      "achievement_distance": {
+        "name": "Achievement Distance driven"
+      },
+      "achievement_trips": {
+        "name": "Achievement Trips"
+      },
+      "achievement_lawful": {
+        "name": "Achievement By the rules"
+      },
+      "achievement_smooth": {
+        "name": "Achievement Smooth driving"
+      },
+      "achievement_receipts": {
+        "name": "Achievement Receipts"
+      }
+    },
+    "binary_sensor": {
+      "trip_active": {
+        "name": "Trip in progress"
+      },
+      "refuel_due": {
+        "name": "Refuel soon"
+      },
+      "service_due": {
+        "name": "Service soon"
+      },
+      "last_fill_full": {
+        "name": "Last refuel full tank"
+      }
+    },
+    "device_tracker": {
+      "location": {
+        "name": "Location"
+      }
+    }
+  }
+}
