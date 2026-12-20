@@ -17,6 +17,7 @@ jobs:
         run: |
           v=$(python3 -c "import json;print(json.load(open('custom_components/tripaton/manifest.json'))['version'])")
           test "v$v" = "$GITHUB_REF_NAME" || { echo "manifest $v, oznaka $GITHUB_REF_NAME"; exit 1; }
-      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+      # Release napravljen ručno na GitHubu (koji i stvori oznaku) ostaje kakav jest.
+      - run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
