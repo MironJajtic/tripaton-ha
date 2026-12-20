@@ -3,13 +3,13 @@
     "step": {
       "user": {
         "title": "Tripaton",
-        "description": "Upiši adresu kojom otvaraš Tripaton u pregledniku (za uslugu Tripaton: https://tripaton.com) i API token s pravom čitanja (web → Račun → API tokeni → Novi token).",
+        "description": "Upiši adresu kojom otvaraš Tripaton u pregledniku (za uslugu Tripaton: {default_url}) i API token s pravom čitanja (web → Račun → API tokeni → Novi token).",
         "data": {
           "url": "Adresa servera",
           "api_token": "API token"
         },
         "data_description": {
-          "url": "Obično https://tripaton.com. Mijenjaj samo ako imaš vlastiti Tripaton server. Bez /api i bez #/...",
+          "url": "Obično {default_url}. Mijenjaj samo ako imaš vlastiti Tripaton server. Bez /api i bez #/...",
           "api_token": "Token samo za čitanje iz Računa → API tokeni; počinje s tp_"
         }
       },

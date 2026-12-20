@@ -3,13 +3,13 @@
     "step": {
       "user": {
         "title": "Tripaton",
-        "description": "Enter the address you open Tripaton with in the browser (for the hosted service: https://tripaton.com) and a read-only API token (web → Account → API tokens → New token).",
+        "description": "Enter the address you open Tripaton with in the browser (for the hosted service: {default_url}) and a read-only API token (web → Account → API tokens → New token).",
         "data": {
           "url": "Server URL",
           "api_token": "API token"
         },
         "data_description": {
-          "url": "Usually https://tripaton.com. Only change it if you run your own Tripaton server. Without /api or #/...",
+          "url": "Usually {default_url}. Only change it if you run your own Tripaton server. Without /api or #/...",
           "api_token": "Read-only token from Account → API tokens; starts with tp_"
         }
       },
