@@ -17,138 +17,125 @@ Home Assistant integration for [Tripaton](https://tripaton.com), the app for bus
 
 Manual install: copy `custom_components/tripaton` into `config/custom_components/` and restart Home Assistant.
 
+Data refreshes every 5 minutes (*Configure* → 1-60 min). The same options let you turn off sending your home location (coordinates rounded to about 100 m, used for the cheapest station nearby). If you revoke the token, Home Assistant asks for a new one.
+
+Vehicle location reaches Home Assistant only if you turn on *Account → API tokens → Home Assistant sees vehicle location* in Tripaton (web or Android). Without it the `device_tracker` is unavailable.
+
+The integration icon and logo are in its `brand/` folder and show in Home Assistant 2026.3 or newer once the integration is installed.
+
 All sensors and dashboard card examples are also in the Tripaton help, section Home Assistant (`#/help/ha`). Bugs and ideas: [issues](https://github.com/MironJajtic/tripaton-ha/issues).
 
-## Hrvatski
+## Entities (per vehicle)
 
-Prikazuje vozila iz aplikacije Tripaton kao uređaje u Home Assistantu, sa senzorima za brojilo, kilometre, troškove, potrošnju, procjenu tankiranja, cijene goriva, servis, rokove vozila, lokaciju i putovanje u tijeku. Račun je još jedan uređaj (loco naknada, izvještaji, obavijesti). Radi samo s pravom čitanja i ne može ništa mijenjati na serveru.
-
-### Instalacija (Marketplace)
-
-1. Gumb *Open in Marketplace* gore, ili u Home Assistantu *Postavke → Marketplace → Add from link* i upiši `MironJajtic/tripaton-ha` (Home Assistant prije 2026.11: *HACS → ⋮ → Custom repositories*, vrsta *Integration*).
-2. Preuzmi **Tripaton** i ponovno pokreni Home Assistant.
-3. U webu Tripatona otvori *Račun → API tokeni → Novi token* (pravo: samo čitanje, klijent: Home Assistant) i kopiraj token.
-4. Gumb *Add integration to My* gore (ili *Postavke → Uređaji i usluge → Dodaj integraciju → Tripaton*) i zalijepi token.
-
-Ručno: kopiraj mapu `custom_components/tripaton` u `config/custom_components/` i ponovno pokreni HA.
-
-Ikona i logo integracije su u mapi `brand/` (ikona aplikacije, logo za svijetlu i tamnu temu). Home Assistant ih prikazuje od verzije 2026.3; starije verzije pokazuju zamjensku ikonu.
-
-Podaci se osvježavaju svakih 5 minuta (*Konfiguriraj* → 1-60 min). U istim opcijama isključuješ slanje lokacije doma (koordinate zaokružene na oko 100 m, za najjeftiniju postaju u blizini). Ako token opozoveš, HA traži novi.
-
-Lokacija vozila ide u HA samo ako u Tripatonu uključiš *Račun → API tokeni → Home Assistant vidi lokaciju vozila* (web ili Android). Bez toga je `device_tracker` nedostupan.
-
-### Entiteti (po vozilu)
-
-| Entitet | Opis |
+| Entity | Description |
 |---|---|
-| Brojilo, Brojilo ažurirano | zadnje poznato stanje (`total_increasing`, radi u statistikama) i kad je upisano (dijagnostika) |
-| Kilometri / Poslovni kilometri / Putovanja ovaj mjesec i ove godine | brojači koji se vraćaju na nulu početkom razdoblja |
-| Ukupno kilometara, Ukupno putovanja | sve zabilježeno u aplikaciji |
-| Gorivo, Gorivo natočeno, Troškovi, Prihodi ovaj mjesec i ove godine | u osnovnoj valuti; mjesečni troškovi imaju troškove po vrsti u atributima |
-| Ukupni troškovi, Trošak po kilometru | od početka; cijena po km ove godine |
-| Prosječna potrošnja, Zadnja potrošnja, Potrošnja ovaj mjesec i ove godine | u jedinici vozila (L/100 km, km/L, mpg…), metodom pun do punog |
-| Zadnja cijena goriva, Zadnje tankiranje | cijena po litri i vrijeme |
-| Količina, Iznos i Postaja zadnjeg tankiranja, Zadnje tankiranje do punog | kao u dnevniku goriva; cijena, opis i vrijeme u atributima iznosa |
-| Prijeđeno od tankiranja | km od zadnjeg tankiranja (brojilo sada minus brojilo na tankiranju) |
-| Najniža cijena goriva | najniža plaćena cijena po litri; datum i postaja u atributima |
-| Ukupno natočeno, Ukupni trošak goriva, Ukupno tankiranja | od početka |
-| Vrsta goriva | naziv goriva vozila; šifra u atributima |
-| Procijenjeni domet, Procijenjeno gorivo u spremniku, Dana do tankiranja, Sljedeće tankiranje | procjena iz navika točenja (uobičajeni razmak, potrošnja, tempo vožnje) |
-| Uskoro tankiranje | binarni senzor: ostalo 15 % uobičajenog dometa ili 2 dana (kao podsjetnik) |
-| Najjeftinije gorivo u blizini | najjeftinija postaja za gorivo vozila u krugu 10 km (oko vozila ako dijeli lokaciju, inače oko doma); postaja, adresa, koordinate, udaljenost i prosjek u atributima |
-| Zadnje putovanje, Kraj zadnjeg putovanja | km, odredište, trošak u atributima |
-| Trenutno putovanje, Početak i Trajanje trenutnog putovanja | dok putovanje traje (0 kad ne traje) |
-| Sljedeći rok | datum najbližeg roka vozila (registracija, osiguranje, vinjeta ...); vrsta, broj dana i svi rokovi u atributima |
-| Putovanje u tijeku | binarni senzor (`moving`) s odredištem i početkom u atributima |
-| Lokacija | `device_tracker`: zadnja GPS točka vožnje ili kraj zadnjeg putovanja, ako je dijeljenje uključeno |
-| Do servisa, Dana do servisa, Datum servisa | iz zadnjeg servisa s podsjetnikom |
-| Uskoro servis | binarni senzor (`problem`): 500 km ili 14 dana do servisa; `overdue` u atributima |
-| Spremnik | dijagnostički, po zadanom isključen |
+| Odometer, Odometer updated | last known reading (`total_increasing`, works in statistics) and when it was entered (diagnostic) |
+| Distance / Business distance / Trips this month and this year | counters that reset at the start of the period |
+| Total distance, Total trips | everything recorded in the app |
+| Fuel cost, Fuel quantity, Total cost, Income this month and this year | in the base currency; monthly total cost has costs by type in its attributes |
+| Total cost, Cost per distance | since the start; cost per km this year |
+| Average consumption, Last consumption, Consumption this month and this year | in the vehicle unit (L/100 km, km/L, mpg...), full-to-full method |
+| Last fuel price, Last refuel | price per litre and time |
+| Last refuel quantity, amount and station, Last refuel full tank | as in the fuel log; price, note and time in the amount attributes |
+| Distance since refuel | km since the last refuel (odometer now minus odometer at the refuel) |
+| Lowest fuel price | lowest price per litre paid; date and station in attributes |
+| Total fuel quantity, Total fuel cost, Total refuels | since the start |
+| Fuel type | the vehicle fuel name; code in attributes |
+| Estimated range, Estimated fuel left, Days to refuel, Next refuel | estimate from refuelling habits (usual interval, consumption, driving pace) |
+| Refuel soon | binary sensor: 15 % of the usual range or 2 days left (like the reminder) |
+| Cheapest fuel nearby | cheapest station for the vehicle fuel within 10 km (around the vehicle if it shares location, otherwise around home); station, address, coordinates, distance and average in attributes |
+| Last trip distance, Last trip ended | km, destination and cost in attributes |
+| Current trip distance, Current trip started, Current trip duration | while a trip is running (0 when not) |
+| Next deadline | date of the nearest vehicle deadline (registration, insurance, vignette...); type, days left and all deadlines in attributes |
+| Trip in progress | binary sensor (`moving`) with destination and start in attributes |
+| Location | `device_tracker`: last GPS point of a drive or the end of the last trip, if sharing is on |
+| Distance to service, Days to service, Next service date | from the last service with a reminder |
+| Service soon | binary sensor (`problem`): 500 km or 14 days to service; `overdue` in attributes |
+| Tank capacity | diagnostic, disabled by default |
 
-### Entiteti (račun)
+## Entities (account)
 
-| Entitet | Opis |
+| Entity | Description |
 |---|---|
-| Izvještaji u pripremi / čekaju odobrenje / čekaju isplatu | broj izvještaja po statusu |
-| Nepročitane obavijesti | zvonce u aplikaciji |
-| Loco naknada ovaj mjesec i ove godine | procjena za privatna vozila; km za naknadu u atributima |
-| Svi poslovni kilometri ovaj mjesec | sva vozila; privatni km u atributima |
-| Svi troškovi ovaj mjesec i ove godine | i troškovi bez vozila; prihodi u atributima |
-| Otključani trofeji | broj otključanih; slika je zadnji otključani, svi trofeji i postignuća sa slikama u atributima |
-| Trofej ... (jedan po trofeju) | napredak u %; otključan i kada u atributima, slika medalje (siva dok nije otključan) |
-| Postignuće ... (jedan po postignuću) | dosegnuta razina; sljedeći cilj i napredak u atributima, slika u boji razine |
+| Draft reports / Reports awaiting approval / Reports awaiting payment | number of reports per status |
+| Unread notifications | the bell in the app |
+| Mileage allowance this month and this year | estimate for private vehicles; km for the allowance in attributes |
+| All business distance this month | all vehicles; private km in attributes |
+| All expenses this month and this year | including expenses without a vehicle; income in attributes |
+| Trophies unlocked | number unlocked; the picture is the last unlocked one, all trophies and achievements with pictures in attributes |
+| Trophy ... (one per trophy) | progress in %; unlocked and when in attributes, medal picture (grey until unlocked) |
+| Achievement ... (one per achievement) | level reached; next goal and progress in attributes, picture in the level colour |
 
-### Primjeri
+## Examples
 
-Obavijest kad je servis blizu:
+Notify when service is close:
 
 ```yaml
 automation:
-  - alias: Servis za manje od 1000 km
+  - alias: Service in less than 1000 km
     triggers:
       - trigger: numeric_state
-        entity_id: sensor.octavia_do_servisa
+        entity_id: sensor.octavia_distance_to_service
         below: 1000
     actions:
-      - action: notify.mobile_app_moj_mobitel
+      - action: notify.mobile_app_my_phone
         data:
-          message: "Octavia: servis za {{ states('sensor.octavia_do_servisa') | int }} km"
+          message: "Octavia: service in {{ states('sensor.octavia_distance_to_service') | int }} km"
 ```
 
-Kad krene putovanje, isključi grijanje doma:
+Turn the heating to away when a trip starts:
 
 ```yaml
 automation:
-  - alias: Putovanje počelo
+  - alias: Trip started
     triggers:
       - trigger: state
-        entity_id: binary_sensor.octavia_putovanje_u_tijeku
+        entity_id: binary_sensor.octavia_trip_in_progress
         to: "on"
     actions:
       - action: climate.set_preset_mode
         target:
-          entity_id: climate.dnevni_boravak
+          entity_id: climate.living_room
         data:
           preset_mode: away
 ```
 
-Grafovi troškova i kilometara po mjesecu (kartica *Statistics graph*):
+Monthly cost and distance graphs (*Statistics graph* card):
 
 ```yaml
 type: statistics-graph
-title: Octavia po mjesecima
+title: Octavia per month
 period: month
 stat_types: [change]
 chart_type: bar
 entities:
-  - sensor.octavia_brojilo
-  - sensor.octavia_ukupni_troskovi
+  - sensor.octavia_odometer
+  - sensor.octavia_total_cost
 ```
 
-Obavijest kad je vrijeme za tankiranje, s najjeftinijom postajom:
+Notify when it is time to refuel, with the cheapest station:
 
 ```yaml
 automation:
-  - alias: Uskoro tankiranje
+  - alias: Refuel soon
     triggers:
       - trigger: state
-        entity_id: binary_sensor.octavia_uskoro_tankiranje
+        entity_id: binary_sensor.octavia_refuel_soon
         to: "on"
     actions:
-      - action: notify.mobile_app_moj_mobitel
+      - action: notify.mobile_app_my_phone
         data:
           message: >
-            Još oko {{ states('sensor.octavia_procijenjeni_domet') | int }} km.
-            Najjeftinije: {{ state_attr('sensor.octavia_najjeftinije_gorivo_u_blizini', 'station') }}
-            ({{ states('sensor.octavia_najjeftinije_gorivo_u_blizini') }} €/L)
+            About {{ states('sensor.octavia_estimated_range') | int }} km left.
+            Cheapest: {{ state_attr('sensor.octavia_cheapest_fuel_nearby', 'station') }}
+            ({{ states('sensor.octavia_cheapest_fuel_nearby') }} €/L)
 ```
 
-Procjena goriva kao kazaljka:
+Estimated fuel as a gauge:
 
 ```yaml
 type: gauge
-entity: sensor.octavia_procijenjeno_gorivo_u_spremniku
+entity: sensor.octavia_estimated_fuel_left
 min: 0
 max: 100
 severity:
@@ -157,4 +144,4 @@ severity:
   red: 0
 ```
 
-ID-evi entiteta ovise o jeziku HA i nazivu vozila. Gornji primjeri pretpostavljaju hrvatski jezik i vozilo "Octavia". Svi senzori i još primjera kartica (za HA na engleskom) su u Pomoći Tripatona, odjeljak Home Assistant (`#/help/ha`).
+Entity IDs depend on the Home Assistant language and the vehicle name. The examples above assume English and a vehicle called "Octavia".
