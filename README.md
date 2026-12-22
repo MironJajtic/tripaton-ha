@@ -2,7 +2,7 @@
 
 [![Validate](https://github.com/MironJajtic/tripaton-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/MironJajtic/tripaton-ha/actions/workflows/validate.yml)
 
-Home Assistant integration for [Tripaton](https://tripaton.com), the app for business trips, mileage and vehicle costs. Every vehicle becomes a device with sensors for odometer, distance, expenses, fuel consumption, refuelling forecast, nearby fuel prices, service and deadlines, location and the trip in progress. The account is a device too (mileage allowance, reports, notifications, trophies). The integration only needs a read-only API token and cannot change anything on the server.
+Home Assistant integration for [Tripaton](https://tripaton.com), the app for business trips, mileage and vehicle costs. Every vehicle becomes a device with sensors for odometer, distance, expenses, fuel consumption, refuelling forecast, nearby fuel prices, service and deadlines, location and the trip in progress. The account is a device too (mileage allowance, reports, notifications, trophies). The integration only needs a *Home Assistant only* API token, which reads just the integration data and cannot change anything on the server.
 
 ## Install
 
@@ -10,7 +10,7 @@ Home Assistant integration for [Tripaton](https://tripaton.com), the app for bus
 
 1. Click the button above, or in Home Assistant open *Settings → Marketplace → Add from link* and enter `MironJajtic/tripaton-ha` (Home Assistant before 2026.11: *HACS → ⋮ → Custom repositories*, type *Integration*).
 2. Download **Tripaton** and restart Home Assistant.
-3. In Tripaton on the web open *Account → API tokens → New token* (scope: read only, client: Home Assistant) and copy the token.
+3. In Tripaton on the web open *Account → API tokens → New token* (right: *Home Assistant only*) and copy the token.
 4. Add the integration with the button below (or *Settings → Devices & services → Add integration → Tripaton*) and paste the token.
 
 [![Open your Home Assistant instance and start setting up the Tripaton integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=tripaton)

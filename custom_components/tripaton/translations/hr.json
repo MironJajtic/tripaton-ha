@@ -3,12 +3,12 @@
     "step": {
       "user": {
         "title": "Tripaton",
-        "description": "Upiši API token s pravom čitanja iz Tripatona (web → Račun → API tokeni → Novi token).",
+        "description": "Upiši API token s pravom Samo Home Assistant iz Tripatona (web → Račun → API tokeni → Novi token).",
         "data": {
           "api_token": "API token"
         },
         "data_description": {
-          "api_token": "Token samo za čitanje iz Računa → API tokeni; počinje s tp_"
+          "api_token": "Token s pravom Samo Home Assistant iz Računa → API tokeni; počinje s tp_"
         }
       },
       "reauth_confirm": {

@@ -3,12 +3,12 @@
     "step": {
       "user": {
         "title": "Tripaton",
-        "description": "Enter a read-only API token from Tripaton (web → Account → API tokens → New token).",
+        "description": "Enter a Home Assistant only API token from Tripaton (web → Account → API tokens → New token).",
         "data": {
           "api_token": "API token"
         },
         "data_description": {
-          "api_token": "Read-only token from Account → API tokens; starts with tp_"
+          "api_token": "Home Assistant only token from Account → API tokens; starts with tp_"
         }
       },
       "reauth_confirm": {

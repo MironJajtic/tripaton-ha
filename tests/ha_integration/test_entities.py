@@ -1,6 +1,7 @@
 """Entiteti po vozilu, greške servera, novo vozilo, dijagnostika."""
 
 import copy
+import json
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE
@@ -136,6 +137,12 @@ async def test_diagnostics_redact_token(hass, aioclient_mock, payload, entry):
     diag = await async_get_config_entry_diagnostics(hass, entry)
     assert diag["entry"]["data"]["api_token"] == "**REDACTED**"
     assert len(diag["data"]["vehicles"]) == 2
+    text = json.dumps(diag, default=str, ensure_ascii=False)
+    for secret in ("Octavia", "Rijeka", "45.815", "Trg bana", "Petrol - Zlatar", "Planinska", "Test Vozač"):
+        assert secret not in text, secret
+    assert next(iter(diag["data"]["vehicles"].values()))["odometer"] == 100500.0
+    # Podaci entiteta ostaju netaknuti.
+    assert next(iter(entry.runtime_data.data["vehicles"].values()))["name"] == "Octavia"
 
 
 async def test_unload(hass, aioclient_mock, payload, entry):
