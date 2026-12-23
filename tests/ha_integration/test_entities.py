@@ -4,6 +4,8 @@ import copy
 import json
 from unittest.mock import patch
 
+import aiohttp
+
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE
 from homeassistant.helpers import device_registry as dr, entity_registry as er
@@ -134,6 +136,37 @@ async def test_new_vehicle_added(hass, aioclient_mock, payload, entry):
     assert hass.states.get("binary_sensor.kombi_trip_in_progress") is not None
 
 
+async def test_other_server_token_is_not_sent(hass, aioclient_mock, payload, entry):
+    """Unos sa starom adresom servera: traži se novi token, stari se nikamo ne šalje."""
+    aioclient_mock.get(ENDPOINT, json=payload)
+    entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(entry, data={**entry.data, "url": "https://moj-server.example.com"})
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.SETUP_ERROR
+    assert aioclient_mock.call_count == 0
+    assert any(f["context"]["source"] == "reauth" for f in hass.config_entries.flow.async_progress())
+
+
+async def test_errors_do_not_log_home_location(hass, aioclient_mock, entry, caplog):
+    aioclient_mock.get(ENDPOINT, exc=aiohttp.ClientPayloadError(f"{ENDPOINT}?lat=45.815&lng=15.982"))
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.SETUP_RETRY
+    assert "ClientPayloadError" in entry.reason
+    assert "45.815" not in entry.reason
+    assert "45.815" not in caplog.text
+
+
+async def test_too_large_answer(hass, aioclient_mock, entry):
+    aioclient_mock.get(ENDPOINT, text="[" + " " * (5 * 1024 * 1024) + "]")
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.SETUP_RETRY
+
+
 async def test_no_redirects_and_foreign_pictures(hass, aioclient_mock, payload, entry):
     payload["data"]["user"]["trophies"]["latest"]["picture"] = "https://example.com/x.svg"
     with patch.object(aioclient_mock, "match_request", wraps=aioclient_mock.match_request) as request:
@@ -151,11 +184,14 @@ async def test_diagnostics_redact_token(hass, aioclient_mock, payload, entry):
     payload["data"]["vehicles"][0]["next_deadline"]["name"] = "Polica 998877"
     payload["data"]["vehicles"][0]["deadlines"][0]["name"] = "Polica 998877"
     await _setup(hass, aioclient_mock, entry, payload)
+    octavia = payload["data"]["vehicles"][0]
     diag = await async_get_config_entry_diagnostics(hass, entry)
+    assert diag["data"]["user"]["id"] == "**REDACTED**"
+    assert diag["data"]["user"]["this_month"]["expenses"] == "**REDACTED**"
     assert diag["entry"]["data"]["api_token"] == "**REDACTED**"
     assert len(diag["data"]["vehicles"]) == 2
     text = json.dumps(diag, default=str, ensure_ascii=False)
-    for secret in ("Octavia", "Rijeka", "45.815", "Trg bana", "Petrol - Zlatar", "Planinska", "Test Vozač", "998877"):
+    for secret in ("Octavia", "Rijeka", "45.815", "Trg bana", "Petrol - Zlatar", "Planinska", "Test Vozač", "998877", octavia["id"], octavia["last_trip"]["started_at"], octavia["last_trip"]["id"]):
         assert secret not in text, secret
     assert next(iter(diag["data"]["vehicles"].values()))["odometer"] == 100500.0
     # Podaci entiteta ostaju netaknuti.

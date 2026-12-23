@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_API_TOKEN, Platform
+from homeassistant.const import CONF_API_TOKEN, CONF_URL, Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import TroskoviClient
@@ -17,6 +18,9 @@ type TroskoviConfigEntry = ConfigEntry[TroskoviCoordinator]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: TroskoviConfigEntry) -> bool:
+    # Unos iz verzije prije 0.13.0 s drugom adresom servera: njegov token ne smije otići na tripaton.com.
+    if (entry.data.get(CONF_URL) or SERVER_URL).rstrip("/") != SERVER_URL:
+        raise ConfigEntryAuthFailed("Token je izdan za drugu adresu servera")
     client = TroskoviClient(async_get_clientsession(hass), SERVER_URL, entry.data[CONF_API_TOKEN])
     coordinator = TroskoviCoordinator(hass, entry, client)
     await coordinator.async_config_entry_first_refresh()

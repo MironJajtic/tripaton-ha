@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 import aiohttp
+
+# Stvarni odgovor je do nekoliko stotina kB; veći bi mogao zauzeti memoriju cijelog Home Assistanta.
+MAX_BYTES = 5 * 1024 * 1024
 
 
 class TroskoviApiError(Exception):
@@ -49,9 +53,16 @@ class TroskoviClient:
                     raise TroskoviPlanError("HTTP 402")
                 if resp.status != 200:
                     raise TroskoviApiError(f"HTTP {resp.status}")
-                payload = await resp.json(content_type=None)
+                body = bytearray()
+                stream = resp.content
+                while chunk := await stream.read(65536):
+                    body += chunk
+                    if len(body) > MAX_BYTES:
+                        raise TroskoviApiError("Prevelik odgovor servera")
+                payload = json.loads(bytes(body))
         except (aiohttp.ClientError, TimeoutError, ValueError) as err:
-            raise TroskoviApiError(str(err) or err.__class__.__name__) from err
+            # Bez teksta greške: aiohttp u njega upiše cijelu adresu, a u njoj su koordinate doma.
+            raise TroskoviApiError(err.__class__.__name__) from None
         data = payload.get("data") if isinstance(payload, dict) else None
         if not isinstance(data, dict) or not isinstance(data.get("user"), dict) or not isinstance(data.get("vehicles"), list):
             raise TroskoviApiError("Neočekivan odgovor servera")
