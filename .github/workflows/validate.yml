@@ -7,6 +7,9 @@ on:
     - cron: '0 3 * * 1'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 # Dok je repozitorij privatan, poslovi se preskaču (ne troše minute, a HACS provjera radi samo za javne).
 jobs:
   hassfest:

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Tripaton",
-        "description": "Enter a Home Assistant only API token from Tripaton (web → Account → API tokens → New token).",
+        "description": "Enter a Home Assistant only API token from Tripaton (web → Account → API tokens → New token). To find the cheapest fuel nearby, the integration sends your Home Assistant home location rounded to about 100 m; you can turn this off in the options.",
         "data": {
           "api_token": "API token"
         },
@@ -22,11 +22,13 @@
     "error": {
       "invalid_auth": "The token is invalid or has been revoked.",
       "cannot_connect": "Cannot reach Tripaton. Check the internet connection and try again.",
-      "unknown": "Unexpected error."
+      "unknown": "Unexpected error.",
+      "plan_required": "Your Tripaton plan does not include Home Assistant."
     },
     "abort": {
       "already_configured": "This account is already configured.",
-      "reauth_successful": "The token was updated."
+      "reauth_successful": "The token was updated.",
+      "wrong_account": "This token belongs to a different Tripaton account. Use a token from the same account, or add the other account as a new integration."
     }
   },
   "options": {

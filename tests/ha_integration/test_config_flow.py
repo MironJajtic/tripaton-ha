@@ -77,6 +77,43 @@ async def test_reauth(hass, aioclient_mock, payload, entry):
     assert entry.data[CONF_API_TOKEN] == "tp_novi"
 
 
+async def test_reauth_other_account(hass, aioclient_mock, payload, entry):
+    entry.add_to_hass(hass)
+    payload["data"]["user"]["id"] = 11
+    aioclient_mock.get(ENDPOINT, json=payload)
+    result = await entry.start_reauth_flow(hass)
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_API_TOKEN: "tp_tudi"})
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "wrong_account"
+    assert entry.data[CONF_API_TOKEN] == "tp_test"
+
+
+async def test_reauth_old_unique_id(hass, aioclient_mock, payload, entry):
+    """Unos s ranije adrese servera: isti račun i dalje prolazi."""
+    entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(entry, unique_id="stari.example.com-1")
+    aioclient_mock.get(ENDPOINT, json=payload)
+    result = await entry.start_reauth_flow(hass)
+    with patch("custom_components.tripaton.async_setup_entry", return_value=True):
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_API_TOKEN: "tp_novi"})
+    assert result["reason"] == "reauth_successful"
+
+
+async def test_plan_and_unexpected_answers(hass, aioclient_mock, payload):
+    result = await _start(hass)
+    for kwargs, error in (
+        ({"status": 402}, "plan_required"),
+        ({"status": 302, "headers": {"Location": "https://example.com/"}}, "cannot_connect"),
+        ({"text": "<html>"}, "cannot_connect"),
+        ({"json": {"data": []}}, "cannot_connect"),
+        ({"json": {"data": {"user": {}, "vehicles": []}}}, "cannot_connect"),
+    ):
+        aioclient_mock.clear_requests()
+        aioclient_mock.get(ENDPOINT, **kwargs)
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_API_TOKEN: "tp_test"})
+        assert result["errors"] == {"base": error}, kwargs
+
+
 async def test_options(hass, aioclient_mock, payload, entry):
     aioclient_mock.get(ENDPOINT, json=payload)
     entry.add_to_hass(hass)

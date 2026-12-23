@@ -24,4 +24,9 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: Troskov
     for item in (data["user"], *data["vehicles"].values()):
         if item.get("name"):
             item["name"] = REDACTED
+    # Nazivi rokova sadrže korisnikovu napomenu (npr. broj police).
+    for v in data["vehicles"].values():
+        for d in (v.get("next_deadline"), *(v.get("deadlines") or [])):
+            if d and d.get("name"):
+                d["name"] = REDACTED
     return {"entry": async_redact_data(entry.as_dict(), ENTRY_REDACT), "data": data}

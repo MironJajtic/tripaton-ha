@@ -2,6 +2,7 @@
 
 import copy
 import json
+from unittest.mock import patch
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE
@@ -9,6 +10,7 @@ from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from custom_components.tripaton.const import DOMAIN
 from custom_components.tripaton.diagnostics import async_get_config_entry_diagnostics
+from custom_components.tripaton.sensor import _picture
 
 from .conftest import ENDPOINT
 
@@ -132,13 +134,28 @@ async def test_new_vehicle_added(hass, aioclient_mock, payload, entry):
     assert hass.states.get("binary_sensor.kombi_trip_in_progress") is not None
 
 
+async def test_no_redirects_and_foreign_pictures(hass, aioclient_mock, payload, entry):
+    payload["data"]["user"]["trophies"]["latest"]["picture"] = "https://example.com/x.svg"
+    with patch.object(aioclient_mock, "match_request", wraps=aioclient_mock.match_request) as request:
+        await _setup(hass, aioclient_mock, entry, payload)
+    assert request.call_args.kwargs["allow_redirects"] is False
+    summary = hass.states.get("sensor.tripaton_test_vozac_trophies_unlocked")
+    assert "entity_picture" not in summary.attributes
+    client = entry.runtime_data
+    assert _picture(client, "//example.com/x.svg") is None
+    assert _picture(client, "https://tripaton.com.example.com/x.svg") is None
+    assert _picture(client, "https://tripaton.com/x.svg") == "https://tripaton.com/x.svg"
+
+
 async def test_diagnostics_redact_token(hass, aioclient_mock, payload, entry):
+    payload["data"]["vehicles"][0]["next_deadline"]["name"] = "Polica 998877"
+    payload["data"]["vehicles"][0]["deadlines"][0]["name"] = "Polica 998877"
     await _setup(hass, aioclient_mock, entry, payload)
     diag = await async_get_config_entry_diagnostics(hass, entry)
     assert diag["entry"]["data"]["api_token"] == "**REDACTED**"
     assert len(diag["data"]["vehicles"]) == 2
     text = json.dumps(diag, default=str, ensure_ascii=False)
-    for secret in ("Octavia", "Rijeka", "45.815", "Trg bana", "Petrol - Zlatar", "Planinska", "Test Vozač"):
+    for secret in ("Octavia", "Rijeka", "45.815", "Trg bana", "Petrol - Zlatar", "Planinska", "Test Vozač", "998877"):
         assert secret not in text, secret
     assert next(iter(diag["data"]["vehicles"].values()))["odometer"] == 100500.0
     # Podaci entiteta ostaju netaknuti.

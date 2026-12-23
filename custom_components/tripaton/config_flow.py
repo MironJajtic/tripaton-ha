@@ -13,7 +13,7 @@ from homeassistant.const import CONF_API_TOKEN, CONF_URL
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import TroskoviApiError, TroskoviAuthError, TroskoviClient
+from .api import TroskoviApiError, TroskoviAuthError, TroskoviClient, TroskoviPlanError
 from .const import CONF_SCAN_INTERVAL, CONF_SEND_HOME, DEFAULT_SCAN_INTERVAL, DEFAULT_SEND_HOME, DOMAIN, SERVER_URL
 
 _LOGGER = logging.getLogger(__name__)
@@ -24,12 +24,16 @@ TOKEN_SCHEMA = vol.Schema({vol.Required(CONF_API_TOKEN): str})
 async def _validate(hass: HomeAssistant, token: str) -> dict[str, Any]:
     """Vraća korisnika ako token radi."""
     data = await TroskoviClient(async_get_clientsession(hass), SERVER_URL, token.strip()).async_get_vehicles()
-    return data.get("user", {})
+    if not data["user"].get("id"):
+        raise TroskoviApiError("Odgovor bez računa")
+    return data["user"]
 
 
 def _errors_for(err: Exception) -> dict[str, str]:
     if isinstance(err, TroskoviAuthError):
         return {"base": "invalid_auth"}
+    if isinstance(err, TroskoviPlanError):
+        return {"base": "plan_required"}
     if isinstance(err, TroskoviApiError):
         return {"base": "cannot_connect"}
     _LOGGER.exception("Neočekivana greška pri provjeri")
@@ -48,7 +52,7 @@ class TroskoviConfigFlow(ConfigFlow, domain=DOMAIN):
             except Exception as err:  # noqa: BLE001
                 errors = _errors_for(err)
             else:
-                await self.async_set_unique_id(f"tripaton.com-{user.get('id')}")
+                await self.async_set_unique_id(f"tripaton.com-{user['id']}")
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(
                     title=user.get("name") or "Tripaton",
@@ -69,10 +73,14 @@ class TroskoviConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             token = user_input[CONF_API_TOKEN].strip()
             try:
-                await _validate(self.hass, token)
+                user = await _validate(self.hass, token)
             except Exception as err:  # noqa: BLE001
                 errors = _errors_for(err)
             else:
+                # Token drugog računa bi tuđe podatke upisao u postojeće entitete i povijest.
+                # Uspoređuje se samo ID računa: stariji unosi imaju drugu adresu ispred njega.
+                if entry.unique_id and entry.unique_id.rsplit("-", 1)[-1] != str(user["id"]):
+                    return self.async_abort(reason="wrong_account")
                 return self.async_update_reload_and_abort(
                     entry, data_updates={CONF_URL: SERVER_URL, CONF_API_TOKEN: token}
                 )

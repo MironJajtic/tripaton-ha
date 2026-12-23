@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Tripaton",
-        "description": "Upiši API token s pravom Samo Home Assistant iz Tripatona (web → Račun → API tokeni → Novi token).",
+        "description": "Upiši API token s pravom Samo Home Assistant iz Tripatona (web → Račun → API tokeni → Novi token). Za najjeftinije gorivo u blizini integracija šalje lokaciju doma iz Home Assistanta zaokruženu na oko 100 m; to možeš isključiti u postavkama integracije.",
         "data": {
           "api_token": "API token"
         },
@@ -22,11 +22,13 @@
     "error": {
       "invalid_auth": "Token nije valjan ili je opozvan.",
       "cannot_connect": "Tripaton nije dostupan. Provjeri internetsku vezu i pokušaj ponovno.",
-      "unknown": "Neočekivana greška."
+      "unknown": "Neočekivana greška.",
+      "plan_required": "Tvoj Tripaton paket ne uključuje Home Assistant."
     },
     "abort": {
       "already_configured": "Ovaj račun je već dodan.",
-      "reauth_successful": "Token je ažuriran."
+      "reauth_successful": "Token je ažuriran.",
+      "wrong_account": "Ovaj token pripada drugom Tripaton računu. Upiši token istog računa ili drugi račun dodaj kao novu integraciju."
     }
   },
   "options": {

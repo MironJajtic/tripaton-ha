@@ -543,9 +543,13 @@ ACHIEVEMENT_CODES = frozenset({"fills", "distance", "trips", "lawful", "smooth",
 
 def _picture(coordinator: TroskoviCoordinator, path: str | None) -> str | None:
     """Slika trofeja sa servera (relativna adresa u odgovoru)."""
-    if not path:
+    url = coordinator.client.url
+    if not isinstance(path, str) or not path:
         return None
-    return path if path.startswith("http") else f"{coordinator.client.url}{path}"
+    if path.startswith("/") and not path.startswith("//"):
+        return f"{url}{path}"
+    # Preglednik bi tuđu adresu učitao pri svakom prikazu kartice.
+    return path if path.startswith(f"{url}/") else None
 
 
 class TroskoviTrophySensor(TroskoviAccountEntity, SensorEntity):
